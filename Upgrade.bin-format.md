@@ -15,8 +15,6 @@ The last segment (and only the last segment) can be shorter than 1024 bytes, in 
 [ 324 bytes  ] The data segment protected by the CRC.
 ```
 
-(This is a bit of an odd format, as it can't detect truncations that occur on kilobyte boundaries. While those would be uncommon, one would think that the fact that the file is being passed along through a bunch of things that tend to have binary-sized buffers makes this marginally more likely.)
-
 ### Reverse Engineering
 
 This is a pretty straightforward format to reverse engineer, especially if you know that meta-data occurs at the start of every 1024KiB block. Looking at the file, there are two features that really make this stand out.
@@ -47,3 +45,11 @@ $ convert -size 32x7374 gray:Upgrade.orig.bin as_an_image.png
 Looking at the resultant image, we notice pictures that seem fine for a few rows, but which have obvious discontinuities:
 
 ![Image with discontinuities](http://misc.ktemkin.com/discont.png) ![Image with discontinuities](http://misc.ktemkin.com/discont3a.png)
+
+This isn't a stride ("pixels per row") issue: we can see that the images are fine for a few lines, and then are disrupted by a few pixels that don't seem to belong. This is particularly obvious in the dark areas of the image on the right- we can see the stray discontinuity pixels! If we zoom out a little, we can even see that these disruptions are evenly spaced: they're visible as a diagonal line of discontinuities cutting from the upper left to the bottom right:
+
+![](http://misc.ktemkin.com/discont_multi.png)
+
+If we measure the distance between each discontinuity, we'll see that 1024 image bytes exist between each four-byte discontinuity. Surely enough, extracting the data bytes from the discontinuity results in much nicer-looking images:
+
+![Fixed!](http://misc.ktemkin.com/discont_multi_fixed.png)

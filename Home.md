@@ -1,1 +1,1 @@
-Welcome to the tg165-tools wiki!
+Welcome to the wiki-- most of the content is currently in other pages; see links to the right.

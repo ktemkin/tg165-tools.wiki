@@ -64,5 +64,11 @@ This is enough for us to extract the firmware from one of the FLIR upgrade image
   ...
 ```
 
+Now, we just need to figure out the relationship between the two bytes in the metadata word and the data nearby. Since we have 16-bits of metadata, this is likely to be either a 16-bit checksum or a CRC-16. After trying various algorithms, it quickly became apparent that this was CRC-16/XMODEM:
 
-
+```
+  0x2450 # CRC-16 of first 1024-byte block
+  0x0842 # CRC-16 of second 1024-byte block
+  0x9d65 # CRC-16 of third 1024-byte block
+  ...
+```

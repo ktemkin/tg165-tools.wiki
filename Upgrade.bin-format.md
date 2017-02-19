@@ -1,5 +1,4 @@
-# Upgrade.bin format
-
+### Data format
 The FLIR ```Upgrade.bin``` format is almost a plain binary format: is just has periodic checksums inserted every kilobyte. Its general format is:
 
 ```
@@ -17,3 +16,25 @@ The last segment (and only the last segment) can be shorter than 1024 bytes, in 
 ```
 
 (This is a bit of an odd format, as it can't detect truncations that occur on kilobyte boundaries. While those would be uncommon, one would think that the fact that the file is being passed along through a bunch of things that tend to have binary-sized buffers makes this marginally more likely.)
+
+### Reverse Engineering
+
+This is a pretty straightforward format to reverse engineer, especially if you know that meta-data occurs at the start of every 1024KiB block. Looking at the file, there are two features that really make this stand out.
+
+First, we can see that this file looks a lot like a normal Cortex-M3 firmware image:
+
+```
+00000000  50 24 00 00 78 35 00 20  b5 36 01 08 39 8f 01 08  |P$..x5. .6..9...|
+00000010  3d 8f 01 08 43 8f 01 08  49 8f 01 08 4f 8f 01 08  |=...C...I...O...|
+00000020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+00000030  55 8f 01 08 57 8f 01 08  00 00 00 00 59 8f 01 08  |U...W.......Y...|
+00000040  5b 8f 01 08 cf 36 01 08  cf 36 01 08 cf 36 01 08  |[....6...6...6..|
+00000050  cf 36 01 08 cf 36 01 08  cf 36 01 08 cf 36 01 08  |.6...6...6...6..|
+```
+
+The first section looks a _lot_ like a vector table: but with one little difference. Given the format of the Cortex-M3 vector table, we'd expect the first entry to be the initial stack pointer (RAM address) and the rest to be code pointers (which are always odd-valued). 
+
+![STM32F103VE memory map](http://misc.ktemkin.com/map.png)
+
+If we consider this to be a raw binary, this doesn't make sense-- we have two even addresses in a row. Since these are even, they can't both be code pointer addresses. If we skip the first word (four bytes), things start to make a lot more sense: the first address is in RAM, and all of the subsequent ones are odd addresses in Flash. This suggests we have at least some metadata words hiding in our binary!
+

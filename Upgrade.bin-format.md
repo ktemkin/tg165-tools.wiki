@@ -46,4 +46,4 @@ $ convert -size 32x7374 gray:Upgrade.orig.bin as_an_image.png
 
 Looking at the resultant image, we notice pictures that seem fine for a few rows, but which have obvious discontinuities:
 
-![Image with discontinuities](http://misc.ktemkin.com/discont.png) ![Image with discontinuities](http://misc.ktemkin.com/discont2.png) ![Image with discontinuities](http://misc.ktemkin.com/discont3.png)
+![Image with discontinuities](http://misc.ktemkin.com/discont.png) ![Image with discontinuities](http://misc.ktemkin.com/discont2a.png) ![Image with discontinuities](http://misc.ktemkin.com/discont3a.png)

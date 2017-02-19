@@ -38,3 +38,12 @@ The first section looks a _lot_ like a vector table: but with one little differe
 
 If we consider this to be a raw binary, this doesn't make sense-- we have two even addresses in a row. Since these are even, they can't both be code pointer addresses. If we skip the first word (four bytes), things start to make a lot more sense: the first address is in RAM, and all of the subsequent ones are odd addresses in Flash. This suggests we have at least some metadata words hiding in our binary!
 
+Another hint comes if we try to visualize the binary as an image. We can use ImageMagick to interpret the binary as a 8-bit depth image:
+
+```sh
+$ convert -size 32x7374 gray:Upgrade.orig.bin as_an_image.png
+```
+
+Looking at the resultant image, we notice pictures that seem fine for a few rows, but which have obvious discontinuities:
+
+![Image with discontinuities](http://misc.ktemkin.com/discont.png) ![Image with discontinuities](http://misc.ktemkin.com/discont2.png) ![Image with discontinuities](http://misc.ktemkin.com/discont3.png)

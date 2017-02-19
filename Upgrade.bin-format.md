@@ -50,6 +50,19 @@ This isn't a stride ("pixels per row") issue: we can see that the images are fin
 
 ![](http://misc.ktemkin.com/discont_multi.png)
 
-If we measure the distance between each discontinuity, we'll see that 1024 image bytes exist between each four-byte discontinuity. Surely enough, extracting the data bytes from the discontinuity results in much nicer-looking images:
+If we measure the distance between each discontinuity, we'll see that 1024 image bytes exist between each four-byte discontinuity. Surely enough, extracting the data bytes from the meta-data results in much nicer-looking images:
 
 ![Fixed!](http://misc.ktemkin.com/discont_multi_fixed.png)
+
+This is enough for us to extract the firmware from one of the FLIR upgrade images, but if we want to be able to produce new images for the camera, we're going to have to figure out what the metadata means. Luckily, this is also fairly straightforward. If we look at the metadata words, they all share a common format:
+
+```
+  XX YY 00 00 # General format
+  50 24 00 00 # first metadata word
+  42 08 00 00 # second metadata word
+  65 9d 00 00 # third metadata word
+  ...
+```
+
+
+

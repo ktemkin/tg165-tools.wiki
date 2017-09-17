@@ -10,3 +10,4 @@ Quick summary of the GPIO:
 | Up | Button | In | C  | 4 | 0 = pushed |
 | OK | Button | In | C  | 3 | 0 = pushed |
 | Trigger | Button | In | C  | 0 | 0 = pushed |
+| SD Card Detect | Button | In | A  | 16 | 0 = card present |

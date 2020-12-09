@@ -1,4 +1,5 @@
-### Data format
+### Data format 
+
 The FLIR ```Upgrade.bin``` format is almost a plain binary format: is just has periodic checksums inserted every kilobyte. Its general format is:
 
 ```
